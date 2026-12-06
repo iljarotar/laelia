@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/iljarotar/laelia/generator"
+	"github.com/iljarotar/laelia/generate"
 	"github.com/urfave/cli/v3"
 )
 
@@ -39,7 +39,7 @@ func main() {
 			if src == "" {
 				src = "."
 			}
-			return generator.Generate(src, out)
+			return generate.Generate(src, out)
 		},
 	}
 
