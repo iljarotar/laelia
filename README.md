@@ -3,7 +3,7 @@
 ## Usage
 
 ```bash
-lia <src-dir> -o <build-dir>
+laelia <src-dir> -o <build-dir>
 ```
 
 ### Directory structure
@@ -11,24 +11,25 @@ lia <src-dir> -o <build-dir>
 The default structure expected for the source directory looks as follows.
 
 ```bash
-|- pages/
-|  |- index.md
-|  |- info.md
-|  |- blog/
-|     |- index.md
-|     |- welcome.md
-|     |- laelia.md
-|- templates/
-|  |- blog.gohtml
-|  |- document.gohtml
-|  |- layout.gohtml
-|- static/
-   |- stylesheets/
-   |  |- main.css
-   |- images/
-   |  |- favicon.png
-   |  |- header.png
-   |- other_interesting_things/
+.
+├── pages
+│   ├── blog
+│   │   ├── first_article.md
+│   │   ├── index.md
+│   │   └── second_article.md
+│   ├── index.md
+│   └── info.md
+├── static
+│   ├── images
+│   │   ├── background.png
+│   │   └── favicon.ico
+│   ├── other_interesting_things
+│   └── stylesheets
+│       └── style.css
+└── templates
+    ├── blog.html
+    ├── document.html
+    └── page.html
 ```
 
 This will translate to the following.
