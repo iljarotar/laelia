@@ -24,6 +24,7 @@ The default structure expected for the source directory looks as follows.
 │   │   ├── background.png
 │   │   └── favicon.ico
 │   ├── other_interesting_things
+│   │   └── hello_world.js
 │   └── stylesheets
 │       └── style.css
 └── templates
@@ -35,18 +36,20 @@ The default structure expected for the source directory looks as follows.
 This will translate to the following.
 
 ```bash
-|- index.html
-|- info.html
-|- blog/
-|  |- index.html
-|  |- welcome.html
-|  |- laelia.html
-|- stylesheets/
-|  |- main.css
-|- images/
-|  |- header.png
-|  |- contact.png
-|- other_interesting_things/
+.
+├── blog
+│   ├── first_article.html
+│   ├── index.html
+│   └── second_article.html
+├── images
+│   ├── background.png
+│   └── favicon.ico
+├── index.html
+├── info.html
+├── other_interesting_things
+│   └── hello_world.js
+└── stylesheets
+    └── style.css
 ```
 
 The contents of the `static` directory will be copied without modification into the build.
