@@ -46,7 +46,6 @@ func main() {
 					return generate.Generate(src, out)
 				},
 			},
-
 			{
 				Name: "serve",
 				Flags: []cli.Flag{
@@ -75,6 +74,7 @@ func main() {
 				},
 			},
 		},
+		Description: "static site generator",
 	}
 
 	if err := cmd.Run(context.Background(), os.Args); err != nil {
