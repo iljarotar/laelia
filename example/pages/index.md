@@ -1,10 +1,10 @@
 ---
 templates:
   - document.html
+  - navigation.html
   - page.html
 
-data:
-  Title: My Website
+title: My Website
 ---
 
 # Hello World

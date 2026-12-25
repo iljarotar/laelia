@@ -1,0 +1,16 @@
+{{ define "page" }}
+
+<div>{{ .content }}</div>
+
+<ul>
+  {{ range .articles }}
+  <li>
+    <a href="{{- .path -}}">
+      <h2>{{- .title -}}</h2>
+      <p>{{- .short -}}</p>
+    </a>
+  </li>
+  {{ end }}
+</ul>
+
+{{ end }}

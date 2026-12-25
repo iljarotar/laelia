@@ -8,7 +8,10 @@ docker-build:
     docker build . --tag laelia:local
 
 example:
-    go run main.go example -o .build
+    go run main.go generate example
 
 example-docker:
-    docker run --rm -v ./example:/example ghcr.io/iljarotar/laelia:{{ TAG }} example -o .build
+    docker run --rm -v ./example:/example ghcr.io/iljarotar/laelia:{{ TAG }} generate example
+
+serve:
+    go run main.go serve

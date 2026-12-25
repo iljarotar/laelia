@@ -2,28 +2,28 @@ package generate
 
 import (
 	"fmt"
-	htmltemplate "html/template"
+	"html/template"
 	"log"
 	"os"
 	"path"
 )
 
-type (
-	frontmatterData struct {
-		Templates []string
-		Data
-	}
-
-	templateData struct {
-		Content htmltemplate.HTML
-		Data
-	}
-
-	Data map[string]any
+const (
+	ContentKey   = "content"
+	TemplatesKey = "templates"
 )
 
-func (r *Renderer) template(dest string, d templateData, tmpls []string) error {
-	tmpl, err := htmltemplate.New(tmpls[0]).ParseFiles(r.templatesFullPaths(tmpls)...)
+type (
+	frontmatterData map[string]any
+)
+
+func (r *Renderer) template(dest string, data frontmatterData) error {
+	tmpls, err := templatesFromData(data)
+	if err != nil {
+		return err
+	}
+
+	tmpl, err := template.ParseFiles(r.templatesFullPaths(tmpls)...)
 	if err != nil {
 		return fmt.Errorf("failed to parse template files: %w", err)
 	}
@@ -38,7 +38,7 @@ func (r *Renderer) template(dest string, d templateData, tmpls []string) error {
 		}
 	}()
 
-	return tmpl.Execute(out, d)
+	return tmpl.Execute(out, data)
 }
 
 func (r *Renderer) templatesFullPaths(templates []string) []string {
@@ -47,4 +47,24 @@ func (r *Renderer) templatesFullPaths(templates []string) []string {
 		tmpls = append(tmpls, path.Join(r.SourceDir, r.TemplatesDir, tmpl))
 	}
 	return tmpls
+}
+
+func templatesFromData(data frontmatterData) ([]string, error) {
+	var tmpls []string
+
+	templates, ok := data["templates"]
+	if !ok {
+		return nil, nil
+	}
+
+	templates, ok = templates.([]any)
+	if !ok {
+		return nil, fmt.Errorf("templates must be a list of filenames")
+	}
+
+	for _, tmpl := range templates.([]any) {
+		tmpls = append(tmpls, fmt.Sprint(tmpl))
+	}
+
+	return tmpls, nil
 }

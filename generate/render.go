@@ -3,13 +3,12 @@ package generate
 import (
 	"bytes"
 	"fmt"
+	"html/template"
 	"log"
 	"os"
 	"path"
 	"slices"
 	"strings"
-
-	htmltemplate "html/template"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/parser"
@@ -99,12 +98,13 @@ func (r *Renderer) renderPage(page, dest string) error {
 		return err
 	}
 
-	tmplData := templateData{
-		Content: htmltemplate.HTML(buf.Bytes()),
-		Data:    data.Data,
+	if data[TemplatesKey] == nil {
+		return writeFile(dest, buf.Bytes())
 	}
 
-	return r.template(dest, tmplData, data.Templates)
+	data[ContentKey] = template.HTML(buf.Bytes())
+
+	return r.template(dest, data)
 }
 
 func writeFile(path string, content []byte) error {

@@ -2,8 +2,17 @@
 
 ## Usage
 
+To generate a site from a source directory call:
+
 ```bash
-laelia <src-dir> -o <build-dir>
+laelia generate <src-dir> -o <build-dir>
+```
+
+For development you may need a webserver for static files, e.g. to resolve file paths correctly.
+If you need to serve you build directory call:
+
+```bash
+laelia serve -d <build-dir>
 ```
 
 ### Directory structure
@@ -52,15 +61,14 @@ This will translate to the following.
     └── style.css
 ```
 
-The contents of the `static` directory will be copied without modification into the build.
+The contents of the `static` directory will be copied without modification into the build directory.
 `templates` contains all the go templates used for the pages.
 All of the pages to be rendered live in the `pages` directory.
 They are `.md` files and may include additional information inside a frontmatter block.
 
 ### Frontmatter
 
-Inside a page file's frontmatter you will want to include at least a list of templates to use to render the page.
-The order of the templates doesn't matter.
+Inside a page's frontmatter you will want to include at least a list of templates to use for the page.
 Apart from the templates you can add whatever data is necessary to render the templates of that page.
 For example, if your `document.gohtml` template looks like this:
 
@@ -68,30 +76,31 @@ For example, if your `document.gohtml` template looks like this:
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>{{ .Title }}</title>
+    <title>{{ .title }}</title>
   </head>
 
   <body>
-    <h1>{{ .Greeting }}</h1>
+    <h1>{{ .greeting }}</h1>
 
-    <main>{{ .Content }}</main>
+    <main>{{ .content }}</main>
   </body>
 </html>
 ```
 
-The template relies on `Greeting`, `Title` and `Content` to be defined.
-The values for `Greeting` and `Title` must be provided inside the frontmatter of any page that uses the template.
-The value for `Content` is simply an HTML representation of the content of the markdown file.
-So the `Content` slot inside a template simply tells the template where to render the actual contents of the page.
+The template relies on `greeting`, `title` and `content` to be defined.
+The values for `greeting` and `title` must be provided inside the frontmatter of any page that uses the template.
+The value for `content` is simply the content of the markdown file.
+It will be converted into HTML.
+So the `content` slot inside a template simply tells the template where to render the actual contents of the page.
 
 A complete page file may look like this:
 
 ```md
 ---
-Templates:
+templates:
   - document.gohtml
-Greeting: Hello World!
-Title: My Blog
+greeting: Hello World!
+title: My Blog
 ---
 
 ## Welcome to my Blog!
