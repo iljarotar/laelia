@@ -7,11 +7,12 @@
   <title>{{ .title }}</title>
 </head>
 
-<header>
-  {{ template "navigation" }}
-</header>
 
 <body>
+  <header>
+    {{ template "navigation" }}
+  </header>
+
   {{ template "page" . }}
 </body>
 
