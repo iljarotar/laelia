@@ -13,6 +13,7 @@ import (
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
+	"github.com/yuin/goldmark/renderer/html"
 	"go.abhg.dev/goldmark/frontmatter"
 )
 
@@ -77,10 +78,15 @@ func (r *Renderer) renderPage(page, dest string) error {
 		buf  bytes.Buffer
 		data frontmatterData
 
-		md = goldmark.New(goldmark.WithExtensions(
-			&frontmatter.Extender{},
-			extension.NewTable(),
-		))
+		md = goldmark.New(
+			goldmark.WithExtensions(
+				&frontmatter.Extender{},
+				extension.NewTable(),
+			),
+			goldmark.WithRendererOptions(
+				html.WithUnsafe(),
+			),
+		)
 		ctx = parser.NewContext()
 	)
 
